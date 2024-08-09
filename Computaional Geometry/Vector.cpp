@@ -6,7 +6,7 @@
 
 namespace Tensor {
 
-    Vector::Vector() :Point() {}
+    Vector::Vector() : Point() {}
     Vector::Vector(const Vector& other) :Point(other.X, other.Y, other.Z) {}
     Vector::Vector(const Point& other) :Point(other.getX(), other.getY(), other.getZ()) {}
     Vector::Vector(double x, double y, double z) :Point(x, y, z) {}
@@ -18,8 +18,6 @@ namespace Tensor {
         os << "Vector(" << vec.getX() << ", " << vec.getY() << ", " << vec.getZ() << ")";
         return os;
     }
-
-
 
     ///Equal check operator
     bool Vector::operator==(const Vector& rhs) const

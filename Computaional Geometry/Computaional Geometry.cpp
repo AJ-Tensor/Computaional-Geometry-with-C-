@@ -16,28 +16,65 @@
 #include "Parallal.h"
 #include "Intersection.h"
 #include <string>
-
+#include<SFML/Graphics.hpp>
 
 using namespace std;
 using namespace Tensor;
 
 int main() {
 
-    Point pPt1(30, 2, 16);
-    Point pPt2(5, 1, 16);
-    Point pPt3(0, 20, 16);
+	// Create a window
+	sf::RenderWindow window(sf::VideoMode(800, 600), "SFML Line Plot with Center Origin");
 
-    Plane plane(pPt1,pPt2,pPt3);
+	// Center of the window
+	sf::Vector2f origin(/*window.getSize().x / 2.0f*/0, window.getSize().y /*/ 2.0f*/);
 
-    Point sPt1(30, -10, 5);
-    Point sPt2(6, -10, 15);
-    Point sPt3(30, -10, -3);
 
-    Plane slane(sPt1, sPt2, sPt3);
+	Point pPt1(1, 1, 0);
+	Point pPt2(2, 2, 0);
 
-    cout<<Intersection::PlaneToPlane(slane, plane)<<endl;
+	Point sPt1(1, 5, 0);
+	Point sPt2(2, 4, 0);
 
-    return 0;
+	sf::Vertex line[] =
+	{
+		sf::Vertex(origin + Transform(pPt1)),
+		sf::Vertex(origin + Transform(pPt2)),
+		sf::Vertex(origin + Transform(sPt1)),
+		sf::Vertex(origin + Transform(sPt2)),
+
+		/*sf::Vertex(center + Transform(sPt1)),
+		sf::Vertex(center + Transform(sPt2)),*/
+		//sf::Vertex(center + sf::Vector2f(0, 0)),  // Point at (-100, -100) relative to center
+		//sf::Vertex(center + sf::Vector2f(0, 100))     // Point at (100, 100) relative to center
+	};
+
+
+	// Main loop
+	while (window.isOpen())
+	{
+		sf::Event event;
+		while (window.pollEvent(event))
+		{
+			if (event.type == sf::Event::Closed)
+				window.close();
+		}
+
+		// Clear the window with a black color
+		window.clear(sf::Color::Black);
+
+		// Draw the line
+		window.draw(line, 4, sf::LineStrip);
+
+		// Display the contents of the window
+		window.display();
+	}
+
+
+
+
+
+	return 0;
 }
 
 

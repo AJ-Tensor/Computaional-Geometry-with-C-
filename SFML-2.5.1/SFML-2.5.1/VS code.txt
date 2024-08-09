@@ -1,0 +1,68 @@
+#include<SFML/Graphics.hpp>
+#include<iostream>
+#include<Windows.h>
+using namespace sf;
+using namespace std;
+int main()
+{
+	RenderWindow window(VideoMode(VideoMode::getDesktopMode()), "Render Window", Style::Close);
+	Event ev;
+	
+
+	RectangleShape R(Vector2f(100, 50));
+	R.setFillColor(Color::Blue);
+	R.setOrigin(100, 100);
+	R.setPosition(150, 200);
+	RectangleShape A(Vector2f(100, 100));
+	A.setFillColor(Color::Red);
+	A.setOrigin(100, 100);
+	A.setPosition(150+200, 200);
+	CircleShape S(10+30,20+30);
+	S.setFillColor(Color::Blue);
+	S.setOrigin(100, 100);
+	S.setPosition(150 + 100 , 200);
+	
+
+
+	
+
+
+
+
+
+
+
+
+	while (window.isOpen())
+	{
+		while (window.pollEvent(ev))
+		{
+			//ev.type;
+			if (ev.key.code == Keyboard::Key::Enter)
+			{
+				window.close();
+			}
+			if (ev.key.code == Keyboard::Key::R)
+			{
+				R.setFillColor(Color::Red);
+			}
+			if (ev.key.code == Keyboard::Key::R)
+			{
+				R.setFillColor(Color::Red);
+			}
+			if (ev.key.code == Keyboard::Key::G)
+			{
+				R.setFillColor(Color::Green);
+			}
+			
+		}
+
+
+		window.clear();
+		window.draw(R);
+		window.draw(A);
+		window.draw(S);
+		window.display();
+	}
+	
+}

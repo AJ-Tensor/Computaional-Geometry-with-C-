@@ -13,7 +13,7 @@ namespace Tensor {
     public:
         Plane();
         //Plane(Vector& normal, float planeConst);
-        Plane(Vector& normal, Point planePoint);
+        Plane(Vector& normal, Point& planePoint);
         Plane(Point& pt1, Point& pt2, Point& pt3);
         ~Plane();
 

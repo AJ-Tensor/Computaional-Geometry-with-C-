@@ -10,7 +10,7 @@ namespace Tensor
 
     //Plane::Plane(Vector& normal, float planeConst):plane_Normal{normal},plane_Const{planeConst}{}
 
-    Plane::Plane(Vector& normal, Point planePoint)
+    Plane::Plane(Vector& normal, Point& planePoint)
     {
         plane_Normal = normal;
         plane_Origin = planePoint;

@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <cmath>
 
+
 namespace Tensor {
     /// No argument constructor
     Point::Point() : Point(0, 0, 0) {}

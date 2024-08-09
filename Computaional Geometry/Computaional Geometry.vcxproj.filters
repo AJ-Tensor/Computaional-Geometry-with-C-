@@ -69,7 +69,7 @@
       <Filter>Geometric</Filter>
     </ClInclude>
     <ClInclude Include="Intersection.h">
-      <Filter>Header Files</Filter>
+      <Filter>Geometric</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

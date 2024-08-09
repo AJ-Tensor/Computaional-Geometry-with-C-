@@ -45,27 +45,28 @@ namespace Tensor {
 
 			double b[2] = { firstConst, secondConst };
 
-			// We can set z = 0 and solve for x and y
 			double detA = A[0][0] * A[1][1] - A[0][1] * A[1][0];
 			double detX = b[0] * A[1][1] - b[1] * A[0][1];
 			double detY = A[0][0] * b[1] - A[1][0] * b[0];
-
+			double detZ = 0;
+			double x = detX / detA;
+			double y = detY / detA;
+			double z = 0;
+			
 			if (std::abs(detA) < 1e-6) {
-				// The planes are parallel in the x-y plane, try solving with z = 0
 				detA = A[0][1] * A[1][2] - A[0][2] * A[1][1];
-				detX = b[0] * A[1][2] - b[1] * A[0][2];
-				detY = A[0][1] * b[1] - A[1][1] * b[0];
+				detY = b[0] * A[1][2] - b[1] * A[0][2];
+				detZ = A[0][1] * b[1] - A[1][1] * b[0];
 
 				if (std::abs(detA) < 1e-6) {
 					Line* nullLine = nullptr;
 					return *nullLine;
 				}
+
+				x = 0;
+				y = detY / detA;
+				z = detZ / detA;
 			}
-
-			double x = detX / detA;
-			double y = detY / detA;
-			double z = 0;
-
 			return Line(Point(x, y, z), lineDirection);
 		}
 	};
