@@ -17,6 +17,7 @@
 #include "Intersection.h"
 #include <string>
 #include<SFML/Graphics.hpp>
+#include "Polygon.h"
 
 using namespace std;
 using namespace Tensor;
@@ -24,31 +25,74 @@ using namespace Tensor;
 int main() {
 
 	// Create a window
-	sf::RenderWindow window(sf::VideoMode(800, 600), "SFML Line Plot with Center Origin");
+	sf::RenderWindow window(sf::VideoMode(WindowWidth, WindowHeight), "SFML Line Plot with Center Origin");
 
-	// Center of the window
-	sf::Vector2f origin(/*window.getSize().x / 2.0f*/0, window.getSize().y /*/ 2.0f*/);
+	Point A(-10, -4);
+	Point B(-6,4);
+	Point C(-10,8);
+	Point D(-2, 4);
+	Point E(6,8);
+	Point F(4,4);
+	Point G(12, -2);
+	Point H(10, -4);
+	Point I(4, -2);
+	Point J(2, -10);
+	Point K(-4, -4);
+	Point L(-8, -6);
+	Point M(-10, -6);
+	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };
+
+	Polygon myPolygon{ pointList };
+	
+	vector<sf::Vector2f> allPoints;
+	for (int i = 0; i < pointList.size(); i++) {
+		allPoints.push_back(Transform(pointList[i]));
+	}
+	// Create a convex shape (polygon) with the number of points
+	sf::ConvexShape polygon;
+	polygon.setPointCount(allPoints.size());
+
+	// Set the points of the polygon
+	for (size_t i = 0; i < allPoints.size(); ++i) {
+		polygon.setPoint(i, allPoints[i]);
+	}
+
+	// Set the color and outline
+	polygon.setFillColor(sf::Color::Cyan);
+	polygon.setOutlineThickness(2);
+	polygon.setOutlineColor(sf::Color::Blue);
 
 
-	Point pPt1(1, 1, 0);
-	Point pPt2(2, 2, 0);
+	//// Load a font for the text
+	sf::Font font;
+	if (!font.loadFromFile("arial.ttf")) {
+		return -1; // Handle error if the font file is not found
+	}
 
-	Point sPt1(1, 5, 0);
-	Point sPt2(2, 4, 0);
+	// Create a vector to store text objects for each point
+	std::vector<sf::Text> labels;
 
-	sf::Vertex line[] =
-	{
-		sf::Vertex(origin + Transform(pPt1)),
-		sf::Vertex(origin + Transform(pPt2)),
-		sf::Vertex(origin + Transform(sPt1)),
-		sf::Vertex(origin + Transform(sPt2)),
+	int ptCount = 1;
+	// Create text labels for each point
+	for (const auto& point : allPoints) {
+		sf::Text label;
 
-		/*sf::Vertex(center + Transform(sPt1)),
-		sf::Vertex(center + Transform(sPt2)),*/
-		//sf::Vertex(center + sf::Vector2f(0, 0)),  // Point at (-100, -100) relative to center
-		//sf::Vertex(center + sf::Vector2f(0, 100))     // Point at (100, 100) relative to center
-	};
+		// Alternatively, you can do it in one line:
+		sf::String sfStringAlt = std::to_string(ptCount);
+		label.setString(sfStringAlt);
 
+		// Set the font, size, and color of the text
+		label.setFont(font);
+		label.setCharacterSize(15);
+		label.setFillColor(sf::Color::Red);
+
+		// Position the text at the point with a slight offset
+		label.setPosition(point.x + 5, point.y - 20);
+
+		// Add the text object to the labels vector
+		labels.push_back(label);
+		ptCount++;
+	}
 
 	// Main loop
 	while (window.isOpen())
@@ -60,20 +104,20 @@ int main() {
 				window.close();
 		}
 
-		// Clear the window with a black color
-		window.clear(sf::Color::Black);
+		// Clear the window with black color
+		window.clear(sf::Color::White);
 
-		// Draw the line
-		window.draw(line, 4, sf::LineStrip);
+		// Draw the polygon
+		window.draw(polygon);
 
-		// Display the contents of the window
+		// Draw the text labels
+		for (const auto& label : labels) {
+			window.draw(label);
+		}
+
+		// Display what was drawn
 		window.display();
 	}
-
-
-
-
-
 	return 0;
 }
 

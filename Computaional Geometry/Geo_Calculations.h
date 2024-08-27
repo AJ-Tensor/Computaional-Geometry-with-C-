@@ -78,8 +78,13 @@ namespace Tensor {
 		return Coplaner(vec1, vec2, vec3);
 	}
 
+	int WindowHeight = 600;
+	int WindowWidth = 800;
+	int scale = 25;
+
 	sf::Vector2f Transform(Point pt) {
-		return sf::Vector2f(static_cast<float>(pt.getX()*50), static_cast<float>(-pt.getY()*50));
+		sf::Vector2f origin(WindowWidth*0.5, WindowHeight*0.5);
+		return origin + sf::Vector2f(static_cast<float>(pt.getX() * scale), static_cast<float>(-pt.getY() * scale));
 	}
 }
 

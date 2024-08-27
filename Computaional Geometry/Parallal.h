@@ -27,10 +27,7 @@ namespace Tensor {
 			return VectorToVector(plane1.getPlaneNormal(), plane2.getPlaneNormal());
 		}
 		bool static VectorToPlane(Vector vec, Plane plane) {
-			std::cout << vec << endl;
-			std::cout << plane << endl;
 			double dotProduct = vec.dotProduct(plane.getPlaneNormal());
-			std::cout << dotProduct << endl;
 			if (std::abs(dotProduct) <= TOLERANCE) {
 				return true;
 			}

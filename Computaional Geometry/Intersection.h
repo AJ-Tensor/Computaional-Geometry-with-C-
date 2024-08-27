@@ -13,7 +13,7 @@ namespace Tensor {
 			if (Parallal::LineToPlane(line, plane)) 
 			{
 				Point* nullPoint = nullptr;
-				return *nullPoint;
+				return *nullPoint;  
 			}
 
 			double v1 = plane.getPlaneNormal().dotProduct(Vector(plane.getPlanePoint()));
@@ -38,7 +38,6 @@ namespace Tensor {
 
 			double firstConst = plane1.getPlaneConst();
 			double secondConst = plane2.getPlaneConst();
-
 
 			double A[2][3] = { { firstNorm.getX(), firstNorm.getY(), firstNorm.getZ()},
 					   { secondNorm.getX(), secondNorm.getY(), secondNorm.getZ()}};
