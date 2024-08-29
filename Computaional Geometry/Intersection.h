@@ -49,7 +49,7 @@ namespace Tensor {
 			double detY = A[0][0] * b[1] - A[1][0] * b[0];
 			double detZ = 0;
 			double x = detX / detA;
-			double y = detY / detA;
+			double y = detY / detA;                          
 			double z = 0;
 			
 			if (std::abs(detA) < 1e-6) {

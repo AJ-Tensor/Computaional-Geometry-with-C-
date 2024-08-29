@@ -8,6 +8,6 @@ namespace Tensor {
 		this->next = next;
 	}
 	PolygonVertex::~PolygonVertex() {
-		
+
 	}
 }

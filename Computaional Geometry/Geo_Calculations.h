@@ -65,9 +65,7 @@ namespace Tensor {
 
 	bool Coplaner(const Vector& vec1, const Vector& vec2, const Vector& vec3) {
 		auto cpVect = vec2.crossProduct(vec3);
-		cpVect.print();
 		auto dpResult = vec1.dotProduct(cpVect);
-		cout << dpResult << endl;
 		return dpResult == 0;
 	}
 

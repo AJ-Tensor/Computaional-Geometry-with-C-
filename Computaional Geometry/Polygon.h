@@ -16,6 +16,15 @@ namespace Tensor {
 		~Polygon();
 		vector<PolygonVertex> GetVertexArray();
 		vector<Triangle> PolygonTriangulization();
+		int FindIndex(vector<PolygonVertex> vertexes, Point point) {
+			for (size_t i = 0; i < vertexes.size(); i++)
+			{
+				if (vertexes[i].current == point) {
+					return i;
+				}
+			}
+			return -1;
+		}
 	};
 }
 

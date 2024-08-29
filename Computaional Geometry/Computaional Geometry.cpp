@@ -43,7 +43,35 @@ int main() {
 	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };
 
 	Polygon myPolygon{ pointList };
-	
+	auto triangles = myPolygon.PolygonTriangulization();
+	cout << triangles.size() << endl;
+	vector<sf::ConvexShape> polygonTriangle;
+	for (size_t a = 0; a < triangles.size(); a++)
+	{
+		sf::ConvexShape tempPlgn;
+		auto current = triangles[a];
+		auto pts = current.TrianglePoints;
+
+		vector<sf::Vector2f> tempPts;
+		for (int j = 0; j < pts.size(); j++) {
+			tempPts.push_back(Transform(pts[j]));
+		}
+		// Create a convex shape (polygon) with the number of points
+		tempPlgn.setPointCount(tempPts.size());
+
+		// Set the points of the polygon
+		for (size_t i = 0; i < tempPts.size(); ++i) {
+			tempPlgn.setPoint(i, tempPts[i]);
+		}
+
+		// Set the color and outline
+		tempPlgn.setFillColor(sf::Color::Cyan);
+		tempPlgn.setOutlineThickness(2);
+		tempPlgn.setOutlineColor(sf::Color::Blue);
+		polygonTriangle.push_back(tempPlgn);
+	}
+
+
 	vector<sf::Vector2f> allPoints;
 	for (int i = 0; i < pointList.size(); i++) {
 		allPoints.push_back(Transform(pointList[i]));
@@ -58,10 +86,11 @@ int main() {
 	}
 
 	// Set the color and outline
-	polygon.setFillColor(sf::Color::Cyan);
+	polygon.setFillColor(sf::Color(1,0,0,0));
 	polygon.setOutlineThickness(2);
 	polygon.setOutlineColor(sf::Color::Blue);
 
+	
 
 	//// Load a font for the text
 	sf::Font font;
@@ -72,7 +101,7 @@ int main() {
 	// Create a vector to store text objects for each point
 	std::vector<sf::Text> labels;
 
-	int ptCount = 1;
+	int ptCount = 0;
 	// Create text labels for each point
 	for (const auto& point : allPoints) {
 		sf::Text label;
@@ -109,6 +138,10 @@ int main() {
 
 		// Draw the polygon
 		window.draw(polygon);
+
+		for (auto plgn : polygonTriangle) {
+			window.draw(plgn);
+		}
 
 		// Draw the text labels
 		for (const auto& label : labels) {
