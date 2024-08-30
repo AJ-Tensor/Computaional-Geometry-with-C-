@@ -28,11 +28,11 @@ int main() {
 	sf::RenderWindow window(sf::VideoMode(WindowWidth, WindowHeight), "SFML Line Plot with Center Origin");
 
 	Point A(-10, -4);
-	Point B(-6,4);
-	Point C(-10,8);
+	Point B(-6, 4);
+	Point C(-10, 8);
 	Point D(-2, 4);
-	Point E(6,8);
-	Point F(4,4);
+	Point E(6, 8);
+	Point F(4, 4);
 	Point G(12, -2);
 	Point H(10, -4);
 	Point I(4, -2);
@@ -43,7 +43,19 @@ int main() {
 	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };
 
 	Polygon myPolygon{ pointList };
+
 	auto triangles = myPolygon.PolygonTriangulization();
+
+	for (size_t i = 0; i < triangles.size(); i++)
+	{
+		cout << "Trianlge Number: " << i + 1 << endl;
+		for (size_t j = 0; j < triangles[i].OriginalIndexes.size(); j++)
+		{
+			cout << triangles[i].OriginalIndexes[j] << endl;
+		}
+		cout << endl;
+
+	}
 	cout << triangles.size() << endl;
 	vector<sf::ConvexShape> polygonTriangle;
 	for (size_t a = 0; a < triangles.size(); a++)
@@ -86,11 +98,11 @@ int main() {
 	}
 
 	// Set the color and outline
-	polygon.setFillColor(sf::Color(1,0,0,0));
+	polygon.setFillColor(sf::Color(1, 0, 0, 0));
 	polygon.setOutlineThickness(2);
 	polygon.setOutlineColor(sf::Color::Blue);
 
-	
+
 
 	//// Load a font for the text
 	sf::Font font;

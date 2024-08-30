@@ -92,6 +92,9 @@
     <ClInclude Include="Projection.h">
       <Filter>Geometric</Filter>
     </ClInclude>
+    <ClInclude Include="Helper.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Font Include="arial.ttf">

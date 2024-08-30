@@ -11,7 +11,7 @@ namespace Tensor {
     static bool isEqual(double x, double y) {
         return fabs(x - y) < TOLERANCE;
     }
-
+    
     /*double RadiToDegree(double rad)
     {
         return rad * 180 / M_PI;

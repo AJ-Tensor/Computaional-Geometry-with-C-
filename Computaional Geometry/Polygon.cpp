@@ -1,5 +1,6 @@
 #include "Polygon.h"
 #include "Vector.h"
+#include "Helper.h"
 
 using namespace Tensor;
 
@@ -32,61 +33,66 @@ vector<Triangle> Polygon::PolygonTriangulization() {
 	auto vArray = this->vertexArray;
 	vector<Triangle> triangles;
 	bool keepMoving = true;
-	while (keepMoving) {
+	int currInd = 0;
+	while (vArray.size() > 3)
+	{
+		auto prev = *vArray[currInd].previous;
+		auto current = vArray[currInd].current;
+		auto next = *vArray[currInd].next;
 
-		for (size_t i = 0; i < vArray.size(); i++) {
-			auto prev = *vArray[i].previous;
-			auto current = vArray[i].current;
-			auto next = *vArray[i].next;
+		Vector prev_curr = current - prev;
+		Vector curr_next = next - current;
+		Vector next_prev = prev - next;
+		bool IsNotEar = false;
+		auto interiorCheck = curr_next.crossProduct(prev_curr).getZ();
+		if (interiorCheck > 0) {
+			for (size_t j = currInd + 2; j < vArray.size() - 1; j++)
+			{
+				Vector prevTemp = vArray[j].current - prev;
+				Vector currentTemp = vArray[j].current - current;
+				Vector nextTemp = vArray[j].current - next;
+				auto prevCheck = prevTemp.crossProduct(prev_curr).getZ();
+				auto currentCheck = currentTemp.crossProduct(curr_next).getZ();
+				auto nextCheck = nextTemp.crossProduct(next_prev).getZ();
+				bool inside = (prevCheck > 0 && currentCheck > 0 && nextCheck > 0) || (prevCheck < 0 && currentCheck < 0 && nextCheck < 0);
+				if (inside) {
+					IsNotEar = true;
+					break;
+				}
+			}
+		}
+		else {
+			IsNotEar = true;
+		}
+		if (IsNotEar) {
+			currInd++;
+			continue;
+		}
+		else {
+			vector<Point> trianglePoints{ current,next,prev };
+			Triangle currentTriangle{ trianglePoints };
+			auto cI = FindIndex(this->vertexArray, current);
+			auto nI = FindIndex(this->vertexArray, next);
+			auto pI = FindIndex(this->vertexArray, prev);
+			vector<int> indexes{ cI,nI,pI };
+			currentTriangle.OriginalIndexes = indexes;
+			triangles.push_back(currentTriangle);
+			auto prevIdex = getCircularIndex(currInd-1,vArray.size());
+			auto nextIdex = getCircularIndex(currInd+1,vArray.size());
 
-			Vector prev_curr = current - prev;
-			Vector curr_next = next - current;
-			Vector next_prev = prev - next;
-			bool continueMainLoop = false;
-			auto interiorCheck = curr_next.crossProduct(prev_curr).getZ();
-			if (interiorCheck > 0) {
-				for (size_t j = i + 2; j < vArray.size() - 1; j++)
-				{
-					Vector prevTemp = vArray[j].current - prev;
-					Vector currentTemp = vArray[j].current - current;
-					Vector nextTemp = vArray[j].current - next;
-					auto prevCheck = prevTemp.crossProduct(prev_curr).getZ();
-					auto currentCheck = currentTemp.crossProduct(curr_next).getZ();
-					auto nextCheck = nextTemp.crossProduct(next_prev).getZ();
-					bool inside = (prevCheck > 0 && currentCheck > 0 && nextCheck > 0) || (prevCheck < 0 && currentCheck < 0 && nextCheck < 0);
-					if (inside) {
-						continueMainLoop = true;
-						break;
-					}
-				}
-				if (continueMainLoop) {
-					continue;
-				}
-				else {
-					vector<Point> trianglePoints{ current,next,prev };
-					Triangle currentTriangle{ trianglePoints };
-					auto cI = FindIndex(this->vertexArray, current);
-					auto nI = FindIndex(this->vertexArray, next);
-					auto pI = FindIndex(this->vertexArray, prev);
-					vector<int> indexes{ cI,nI,pI };
-					currentTriangle.OriginalIndexes = indexes;
-					triangles.push_back(currentTriangle);
-					if (i == 0) {
-						vArray[i + 1].previous = &vArray[vArray.size() - 1].current;
-						vArray[vArray.size() - 1].next = &vArray[i + 1].current;
-					}
-					else if (i == vArray.size() - 1) {
-						vArray[0].previous = &vArray[vArray.size() - 2].current;
-						vArray[vArray.size() - 2].next = &vArray[0].current;
-					}
-					else {
-						vArray[i + 1].previous = &vArray[i - 1].current;
-						vArray[i - 1].next = &vArray[i + 1].current;
-					}
-					vArray.erase(vArray.begin() + i);
-					i=-1;
-					keepMoving = vArray.size() != 3;
-				}
+			vArray[nextIdex].previous = vArray[currInd].previous;
+			vArray[prevIdex].next = vArray[currInd].next;
+			vArray.erase(vArray.begin() + currInd);
+			currInd = 0;
+			if (vArray.size() == 3) {
+				vector<Point> lastPoints{ vArray[0].current,vArray[1].current,vArray[2].current };
+				Triangle lastTriangle{ lastPoints };
+				auto cI = FindIndex(this->vertexArray, vArray[0].current);
+				auto nI = FindIndex(this->vertexArray, vArray[1].current);
+				auto pI = FindIndex(this->vertexArray, vArray[2].current);
+				vector<int> lastTriInd{ cI,nI,pI };
+				lastTriangle.OriginalIndexes = lastTriInd;
+				triangles.push_back(lastTriangle);
 			}
 		}
 	}

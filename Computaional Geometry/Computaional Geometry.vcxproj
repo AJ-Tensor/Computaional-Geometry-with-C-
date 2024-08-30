@@ -145,6 +145,7 @@
     <ClInclude Include="Conversion.h" />
     <ClInclude Include="Distance.h" />
     <ClInclude Include="Geo_Calculations.h" />
+    <ClInclude Include="Helper.h" />
     <ClInclude Include="Intersection.h" />
     <ClInclude Include="Line.h" />
     <ClInclude Include="Linesegment.h" />

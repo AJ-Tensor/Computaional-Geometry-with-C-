@@ -25,6 +25,16 @@ namespace Tensor {
 			}
 			return -1;
 		}
+		void PrintVertexInfo(vector<PolygonVertex> vArray) {
+			for (size_t i = 0; i < vArray.size(); i++)
+			{
+				cout << "Index Is: " << i << endl;
+				cout << "Current: " << vArray[i].current << endl;
+				cout << "Prev: " << *vArray[i].previous << endl;
+				cout << "Next: " << *vArray[i].next<< endl;
+				cout << endl;
+			}
+		}
 	};
 }
 
