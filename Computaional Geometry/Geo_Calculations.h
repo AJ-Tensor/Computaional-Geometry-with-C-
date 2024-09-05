@@ -76,9 +76,9 @@ namespace Tensor {
 		return Coplaner(vec1, vec2, vec3);
 	}
 
-	int WindowHeight = 600;
-	int WindowWidth = 800;
-	int scale = 25;
+	int WindowHeight = 900;
+	int WindowWidth = 1400;
+	int scale = 42;
 
 	sf::Vector2f Transform(Point pt) {
 		sf::Vector2f origin(WindowWidth*0.5, WindowHeight*0.5);

@@ -46,17 +46,6 @@ int main() {
 
 	auto triangles = myPolygon.PolygonTriangulization();
 
-	for (size_t i = 0; i < triangles.size(); i++)
-	{
-		cout << "Trianlge Number: " << i + 1 << endl;
-		for (size_t j = 0; j < triangles[i].OriginalIndexes.size(); j++)
-		{
-			cout << triangles[i].OriginalIndexes[j] << endl;
-		}
-		cout << endl;
-
-	}
-	cout << triangles.size() << endl;
 	vector<sf::ConvexShape> polygonTriangle;
 	for (size_t a = 0; a < triangles.size(); a++)
 	{
@@ -77,9 +66,9 @@ int main() {
 		}
 
 		// Set the color and outline
-		tempPlgn.setFillColor(sf::Color::Cyan);
-		tempPlgn.setOutlineThickness(2);
-		tempPlgn.setOutlineColor(sf::Color::Blue);
+		tempPlgn.setFillColor(sf::Color::Transparent);
+		tempPlgn.setOutlineThickness(0.5);
+		tempPlgn.setOutlineColor(sf::Color::Red);
 		polygonTriangle.push_back(tempPlgn);
 	}
 
@@ -98,8 +87,8 @@ int main() {
 	}
 
 	// Set the color and outline
-	polygon.setFillColor(sf::Color(1, 0, 0, 0));
-	polygon.setOutlineThickness(2);
+	polygon.setFillColor(sf::Color::Green);
+	polygon.setOutlineThickness(0.5);
 	polygon.setOutlineColor(sf::Color::Blue);
 
 
@@ -135,6 +124,11 @@ int main() {
 		ptCount++;
 	}
 
+	// Create a button using RectangleShape
+	sf::RectangleShape button(sf::Vector2f(200.0f, 50.0f));
+	button.setPosition(0.0f, 0.0f);  // Centered on the window
+	button.setFillColor(sf::Color::Green);
+
 	// Main loop
 	while (window.isOpen())
 	{
@@ -151,8 +145,18 @@ int main() {
 		// Draw the polygon
 		window.draw(polygon);
 
-		for (auto plgn : polygonTriangle) {
-			window.draw(plgn);
+		// Check for mouse button press
+		if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+			sf::Vector2i mousePos = sf::Mouse::getPosition(window);  // Get mouse position relative to the window
+
+			if (button.getGlobalBounds().contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y))) {
+				// Button was clicked, execute your code
+				std::cout << "Button Pressed!" << std::endl;
+				for (size_t i = 0; i < polygonTriangle.size(); i++) {
+					window.draw(polygonTriangle[i]);
+				}
+				// Your code here
+			}
 		}
 
 		// Draw the text labels
