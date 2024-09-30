@@ -26,7 +26,6 @@ int main() {
 
 	// Create a window
 	sf::RenderWindow window(sf::VideoMode(WindowWidth, WindowHeight), "SFML Line Plot with Center Origin");
-
 	Point A(-10, -4);
 	Point B(-6, 4);
 	Point C(-10, 8);
@@ -41,12 +40,15 @@ int main() {
 	Point L(-8, -6);
 	Point M(-10, -6);
 	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };
-
 	Polygon myPolygon{ pointList };
-
 	auto triangles = myPolygon.PolygonTriangulization();
 
+	vector<sf::Color> allColor{ sf::Color::Black,sf::Color::Blue ,sf::Color::Red ,sf::Color::Green ,sf::Color::Magenta ,sf::Color::Cyan,sf::Color::Yellow };
+	int colorIndex = 0;
+
+#pragma region TriangleRegion
 	vector<sf::ConvexShape> polygonTriangle;
+
 	for (size_t a = 0; a < triangles.size(); a++)
 	{
 		sf::ConvexShape tempPlgn;
@@ -66,39 +68,41 @@ int main() {
 		}
 
 		// Set the color and outline
-		tempPlgn.setFillColor(sf::Color::Transparent);
+		colorIndex = a % allColor.size();
+		sf::Color tempColor = allColor[colorIndex];
+		tempPlgn.setFillColor(tempColor);
 		tempPlgn.setOutlineThickness(0.5);
-		tempPlgn.setOutlineColor(sf::Color::Red);
+
+		tempPlgn.setOutlineColor(allColor[0]);
 		polygonTriangle.push_back(tempPlgn);
 	}
+#pragma endregion
 
+#pragma region MasterPolygon
 
 	vector<sf::Vector2f> allPoints;
 	for (int i = 0; i < pointList.size(); i++) {
 		allPoints.push_back(Transform(pointList[i]));
 	}
 	// Create a convex shape (polygon) with the number of points
-	sf::ConvexShape polygon;
-	polygon.setPointCount(allPoints.size());
+	sf::ConvexShape masterPolygon;
+	masterPolygon.setPointCount(allPoints.size());
 
 	// Set the points of the polygon
 	for (size_t i = 0; i < allPoints.size(); ++i) {
-		polygon.setPoint(i, allPoints[i]);
+		masterPolygon.setPoint(i, allPoints[i]);
 	}
 
 	// Set the color and outline
-	polygon.setFillColor(sf::Color::Green);
-	polygon.setOutlineThickness(0.5);
-	polygon.setOutlineColor(sf::Color::Blue);
-
-
+	masterPolygon.setFillColor(sf::Color::Green);
+	masterPolygon.setOutlineThickness(0.5);
+	masterPolygon.setOutlineColor(sf::Color::Blue);
 
 	//// Load a font for the text
 	sf::Font font;
 	if (!font.loadFromFile("arial.ttf")) {
 		return -1; // Handle error if the font file is not found
 	}
-
 	// Create a vector to store text objects for each point
 	std::vector<sf::Text> labels;
 
@@ -123,7 +127,9 @@ int main() {
 		labels.push_back(label);
 		ptCount++;
 	}
+#pragma endregion
 
+#pragma region SMFL window
 	// Create a button using RectangleShape
 	sf::RectangleShape button(sf::Vector2f(200.0f, 50.0f));
 	button.setPosition(0.0f, 0.0f);  // Centered on the window
@@ -142,9 +148,6 @@ int main() {
 		// Clear the window with black color
 		window.clear(sf::Color::White);
 
-		// Draw the polygon
-		window.draw(polygon);
-
 		// Check for mouse button press
 		if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
 			sf::Vector2i mousePos = sf::Mouse::getPosition(window);  // Get mouse position relative to the window
@@ -158,6 +161,10 @@ int main() {
 				// Your code here
 			}
 		}
+		else {
+			// Draw the polygon
+			window.draw(masterPolygon);
+		}
 
 		// Draw the text labels
 		for (const auto& label : labels) {
@@ -167,6 +174,8 @@ int main() {
 		// Display what was drawn
 		window.display();
 	}
+#pragma endregion
+
 	return 0;
 }
 
