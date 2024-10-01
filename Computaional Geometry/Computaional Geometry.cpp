@@ -19,6 +19,8 @@
 #include<SFML/Graphics.hpp>
 #include "Polygon.h"
 #include "DCEL.h"
+#include <sstream>
+#include <iomanip>
 
 using namespace std;
 using namespace Tensor;
@@ -78,12 +80,13 @@ int main() {
 	int ptCount = 0;
 	// Create text labels for each point
 	for (const auto& point : allPoints) {
+		auto pt = pointList[ptCount];
 		sf::Text label;
 
-		// Alternatively, you can do it in one line:
-		//sf::String sfStringAlt = std::to_string(ptCount);
-		string tempText = std::to_string(point.x) + " " + point.y;
-		sf::String sfStringAlt = std::to_string(point.x);
+		std::stringstream ss;
+		ss << std::fixed << std::setprecision(1) << "(" << pt.getX() << "," << pt.getY() << ")";
+
+		sf::String sfStringAlt = ss.str();
 		label.setString(sfStringAlt);
 
 		// Set the font, size, and color of the text
@@ -104,7 +107,7 @@ int main() {
 	std::vector<DCEL_Vertex> vertexList;
 	for (const auto& point : pointList) {
 		vertexList.push_back({ point, nullptr });
-		std::cout << point << endl;
+		std::cout << vertexList.back() << endl;
 	}
 
 	std::vector<DCEL_HalfEdge> halfEdges;

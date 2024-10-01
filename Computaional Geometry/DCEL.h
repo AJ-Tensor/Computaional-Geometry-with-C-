@@ -47,6 +47,8 @@ namespace Tensor {
 		// Update the vertex pointers to point to these half-edges
 		if (!v1->edge) v1->edge = e1;
 		if (!v2->edge) v2->edge = e2;
+		cout << *e1 << endl;
+		cout << *e2 << endl;
 	}
 
 	// Overloaded stream insertion operator for DCEL_HalfEdge
