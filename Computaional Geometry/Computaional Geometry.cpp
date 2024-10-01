@@ -18,6 +18,7 @@
 #include <string>
 #include<SFML/Graphics.hpp>
 #include "Polygon.h"
+#include "DCEL.h"
 
 using namespace std;
 using namespace Tensor;
@@ -45,38 +46,6 @@ int main() {
 
 	vector<sf::Color> allColor{ sf::Color::Black,sf::Color::Blue ,sf::Color::Red ,sf::Color::Green ,sf::Color::Magenta ,sf::Color::Cyan,sf::Color::Yellow };
 	int colorIndex = 0;
-
-#pragma region TriangleRegion
-	vector<sf::ConvexShape> polygonTriangle;
-
-	for (size_t a = 0; a < triangles.size(); a++)
-	{
-		sf::ConvexShape tempPlgn;
-		auto current = triangles[a];
-		auto pts = current.TrianglePoints;
-
-		vector<sf::Vector2f> tempPts;
-		for (int j = 0; j < pts.size(); j++) {
-			tempPts.push_back(Transform(pts[j]));
-		}
-		// Create a convex shape (polygon) with the number of points
-		tempPlgn.setPointCount(tempPts.size());
-
-		// Set the points of the polygon
-		for (size_t i = 0; i < tempPts.size(); ++i) {
-			tempPlgn.setPoint(i, tempPts[i]);
-		}
-
-		// Set the color and outline
-		colorIndex = a % allColor.size();
-		sf::Color tempColor = allColor[colorIndex];
-		tempPlgn.setFillColor(tempColor);
-		tempPlgn.setOutlineThickness(0.5);
-
-		tempPlgn.setOutlineColor(allColor[0]);
-		polygonTriangle.push_back(tempPlgn);
-	}
-#pragma endregion
 
 #pragma region MasterPolygon
 
@@ -112,7 +81,9 @@ int main() {
 		sf::Text label;
 
 		// Alternatively, you can do it in one line:
-		sf::String sfStringAlt = std::to_string(ptCount);
+		//sf::String sfStringAlt = std::to_string(ptCount);
+		string tempText = std::to_string(point.x) + " " + point.y;
+		sf::String sfStringAlt = std::to_string(point.x);
 		label.setString(sfStringAlt);
 
 		// Set the font, size, and color of the text
@@ -128,6 +99,72 @@ int main() {
 		ptCount++;
 	}
 #pragma endregion
+
+#pragma region DCEL Polygon
+	std::vector<DCEL_Vertex> vertexList;
+	for (const auto& point : pointList) {
+		vertexList.push_back({ point, nullptr });
+		std::cout << point << endl;
+	}
+
+	std::vector<DCEL_HalfEdge> halfEdges;
+
+	// Create edges between consecutive vertices (looping back to the start)
+	for (size_t i = 0; i < vertexList.size(); ++i) {
+		size_t nextIdx = (i + 1) % vertexList.size(); // Wrap around
+		createEdge(&vertexList[i], &vertexList[nextIdx], halfEdges);
+	}
+
+	DCEL_Face polygonFace;
+
+	// Now set the next and prev pointers for the half-edges forming the polygon
+	for (size_t i = 0; i < halfEdges.size(); i += 2) {
+		size_t nextIdx = (i + 2) % halfEdges.size();  // Wrap around
+
+		halfEdges[i].next = &halfEdges[nextIdx];      // Link to next in the loop
+		halfEdges[nextIdx].prev = &halfEdges[i];      // Link to prev
+
+		// Assign face to half-edges
+		halfEdges[i].incidentFace = &polygonFace;
+		halfEdges[nextIdx].incidentFace = &polygonFace;
+	}
+	polygonFace.edge = &halfEdges[0];  // Set face edge
+	std::cout << "DCEL created!" << std::endl;
+#pragma endregion
+
+#pragma region TriangleRegion
+	vector<sf::ConvexShape> polygonTriangle;
+
+	for (size_t a = 0; a < triangles.size(); a++)
+	{
+		sf::ConvexShape tempPlgn;
+		auto current = triangles[a];
+		auto pts = current.TrianglePoints;
+
+		vector<sf::Vector2f> tempPts;
+		for (int j = 0; j < pts.size(); j++) {
+			tempPts.push_back(Transform(pts[j]));
+		}
+		// Create a convex shape (polygon) with the number of points
+		tempPlgn.setPointCount(tempPts.size());
+
+		// Set the points of the polygon
+		for (size_t i = 0; i < tempPts.size(); ++i) {
+			tempPlgn.setPoint(i, tempPts[i]);
+		}
+
+		// Set the color and outline
+		colorIndex = a % allColor.size();
+		sf::Color tempColor = allColor[colorIndex];
+		tempPlgn.setFillColor(tempColor);
+		tempPlgn.setOutlineThickness(0.5);
+
+		tempPlgn.setOutlineColor(allColor[0]);
+		polygonTriangle.push_back(tempPlgn);
+	}
+#pragma endregion
+
+
 
 #pragma region SMFL window
 	// Create a button using RectangleShape
