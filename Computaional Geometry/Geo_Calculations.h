@@ -78,7 +78,7 @@ namespace Tensor {
 
 	int WindowHeight = 900;
 	int WindowWidth = 1400;
-	int scale = 42;
+	int scale = 30;
 
 	sf::Vector2f Transform(Point pt) {
 		sf::Vector2f origin(WindowWidth*0.5, WindowHeight*0.5);

@@ -49,30 +49,29 @@ namespace Tensor {
 
 	class DCEL_Polygon {
 	private:
-		vector<DCEL_Vertex> VertexList;
+		vector<DCEL_Vertex*> VertexList;
 		vector<DCEL_HalfEdge*> HalfEdges;
 		vector<DCEL_Face*> Faces;
 	public:
 		DCEL_Polygon(vector<Point> pointList) {
 
 			for (size_t i = 0; i < pointList.size(); i++) {
-				DCEL_Vertex tempVertex{ pointList[i],nullptr };
+				DCEL_Vertex* tempVertex = new DCEL_Vertex(pointList[i], nullptr);
 				VertexList.push_back(tempVertex);
 			}
 
 			for (size_t i = 0; i < VertexList.size(); i++) {
-
 				int nextInd = (i + 1) % VertexList.size();
 				auto v1 = &VertexList[i];
 				auto v2 = &VertexList[nextInd];
 
-				DCEL_HalfEdge* e1 = new DCEL_HalfEdge(v1);
-				DCEL_HalfEdge* e2 = new DCEL_HalfEdge(v2);
+				DCEL_HalfEdge* e1 = new DCEL_HalfEdge(*v1);
+				DCEL_HalfEdge* e2 = new DCEL_HalfEdge(*v2);
 
 				e1->twin = e2;
 				e2->twin = e1;
 
-				if (v1->edge == nullptr) v1->edge = e1;
+				if ((*v1)->edge == nullptr) (*v1)->edge = e1;
 				//if (v2->edge == nullptr) v2->edge = e2;
 
 				HalfEdges.push_back(e1);
@@ -127,7 +126,52 @@ namespace Tensor {
 
 		}
 
-		vector<DCEL_Vertex> GetVertexList() {
+		bool SplitPolygon(DCEL_Vertex* v1, DCEL_Vertex* v2) {
+			DCEL_HalfEdge* edge1;
+			DCEL_HalfEdge* edge2;
+			FindTheEdgeFromOrigin(v1, v2, edge1, edge2);
+
+		}
+		void FindTheEdgeFromOrigin(DCEL_Vertex* v1, DCEL_Vertex* v2, DCEL_HalfEdge* edge1, DCEL_HalfEdge* edge2) {
+			vector<DCEL_HalfEdge*> v1OriginatedEdges, v2OriginatedEdges;
+
+			auto v1InitialEdge = v1->edge;
+			v1OriginatedEdges.push_back(v1InitialEdge);
+
+			auto tempEdge = v1InitialEdge->twin->next;
+			while (tempEdge != v1InitialEdge) {
+				v1OriginatedEdges.push_back(tempEdge);
+				tempEdge = tempEdge->twin->next;
+			}
+
+			auto v2InitialEdge = v2->edge;
+			v2OriginatedEdges.push_back(v2InitialEdge);
+
+			tempEdge = v2InitialEdge->twin->next;
+			while (tempEdge != v2InitialEdge) {
+				v2OriginatedEdges.push_back(tempEdge);
+				tempEdge = tempEdge->twin->next;
+			}
+
+			for (auto ev1 : v1OriginatedEdges) {
+				for (auto ev2 : v2OriginatedEdges) {
+					if (ev1->incidentFace->outer != nullptr) {
+						if (ev1->incidentFace == ev2->incidentFace) {
+							edge1 = ev1;
+							edge2 = ev2;
+							return;
+						}
+					}
+				}
+			}
+
+
+
+
+
+		}
+
+		vector<DCEL_Vertex*> GetVertexList() {
 			return VertexList;
 		}
 		vector<DCEL_HalfEdge*> GetEdgeList() {

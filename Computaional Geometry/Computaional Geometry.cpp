@@ -57,25 +57,29 @@ int main() {
 	vector<sf::Color> allColor{ sf::Color::Black,sf::Color::Blue ,sf::Color::Red ,sf::Color::Green ,sf::Color::Magenta ,sf::Color::Cyan,sf::Color::Yellow };
 	int colorIndex = 0;
 
-#pragma region MasterPolygon
+	vector<sf::Vector2f> polygonPoint;
+	auto edgeList = dcelPolygon.GetEdgeList();
 
-	vector<sf::Vector2f> allPoints;
-	for (int i = 0; i < pointList.size(); i++) {
-		allPoints.push_back(Transform(pointList[i]));
+	for (size_t i = 0; i < edgeList.size(); i++) {
+		if (edgeList[i]->incidentFace->outer != nullptr) {
+			polygonPoint.push_back(Transform(edgeList[i]->origin->point));
+		}
 	}
-	// Create a convex shape (polygon) with the number of points
+
 	sf::ConvexShape masterPolygon;
-	masterPolygon.setPointCount(allPoints.size());
+	masterPolygon.setPointCount(polygonPoint.size());
 
 	// Set the points of the polygon
-	for (size_t i = 0; i < allPoints.size(); ++i) {
-		masterPolygon.setPoint(i, allPoints[i]);
+	for (size_t i = 0; i < polygonPoint.size(); ++i) {
+		masterPolygon.setPoint(i, polygonPoint[i]);
 	}
 
 	// Set the color and outline
 	masterPolygon.setFillColor(sf::Color::Green);
 	masterPolygon.setOutlineThickness(0.5);
 	masterPolygon.setOutlineColor(sf::Color::Blue);
+
+#pragma region MasterPolygon
 
 	//// Load a font for the text
 	sf::Font font;
@@ -87,7 +91,7 @@ int main() {
 
 	int ptCount = 0;
 	// Create text labels for each point
-	for (const auto& point : allPoints) {
+	for (const auto& point : polygonPoint) {
 		auto pt = pointList[ptCount];
 		sf::Text label;
 
@@ -110,38 +114,6 @@ int main() {
 		ptCount++;
 	}
 #pragma endregion
-
-	//#pragma region TriangleRegion
-	//	vector<sf::ConvexShape> polygonTriangle;
-	//
-	//	for (size_t a = 0; a < triangles.size(); a++)
-	//	{
-	//		sf::ConvexShape tempPlgn;
-	//		auto current = triangles[a];
-	//		auto pts = current.TrianglePoints;
-	//
-	//		vector<sf::Vector2f> tempPts;
-	//		for (int j = 0; j < pts.size(); j++) {
-	//			tempPts.push_back(Transform(pts[j]));
-	//		}
-	//		// Create a convex shape (polygon) with the number of points
-	//		tempPlgn.setPointCount(tempPts.size());
-	//
-	//		// Set the points of the polygon
-	//		for (size_t i = 0; i < tempPts.size(); ++i) {
-	//			tempPlgn.setPoint(i, tempPts[i]);
-	//		}
-	//
-	//		// Set the color and outline
-	//		colorIndex = a % allColor.size();
-	//		sf::Color tempColor = allColor[colorIndex];
-	//		tempPlgn.setFillColor(tempColor);
-	//		tempPlgn.setOutlineThickness(0.5);
-	//
-	//		tempPlgn.setOutlineColor(allColor[0]);
-	//		polygonTriangle.push_back(tempPlgn);
-	//	}
-	//#pragma endregion
 
 #pragma region SMFL window
 	// Create a button using RectangleShape
