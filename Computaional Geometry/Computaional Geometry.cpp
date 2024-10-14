@@ -1,11 +1,16 @@
 // Computaional Geometry.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
+#include <string>
 #include <iostream>
 #include <string>
 #include <algorithm>
-#include "Vector.h"
+#include <SFML/Graphics.hpp>
+#include <sstream>
+#include <iomanip>
+
 #include "Point.h"
+#include "Vector.h"
 #include "Line.h"
 #include "Plane.h"
 #include "Geo_Calculations.h"
@@ -15,12 +20,8 @@
 #include "Projection.h"
 #include "Parallal.h"
 #include "Intersection.h"
-#include <string>
-#include<SFML/Graphics.hpp>
 #include "Polygon.h"
 #include "DCEL.h"
-#include <sstream>
-#include <iomanip>
 
 using namespace std;
 using namespace Tensor;
@@ -50,106 +51,7 @@ int main() {
 	std::vector<Point> pointList{ A,B,C,D };
 	Polygon myPolygon{ pointList };
 
-#pragma region DCEL Polygon
-	vector<DCEL_Vertex> vertexList;
-	for (size_t i = 0; i < pointList.size(); i++) {
-		DCEL_Vertex tempVertex{ pointList[i],nullptr };
-		vertexList.push_back(tempVertex);
-	}
-
-	vector<DCEL_HalfEdge*> halfEdges;
-
-	for (size_t i = 0; i < vertexList.size(); i++) {
-
-		int nextInd = (i + 1) % vertexList.size();
-		auto v1 = &vertexList[i];
-		auto v2 = &vertexList[nextInd];
-
-		DCEL_HalfEdge* e1 = new DCEL_HalfEdge(v1);
-		DCEL_HalfEdge* e2 = new DCEL_HalfEdge(v2);
-
-		e1->twin = e2;
-		e2->twin = e1;
-
-		if (v1->edge == nullptr) v1->edge = e1;
-		//if (v2->edge == nullptr) v2->edge = e2;
-
-		halfEdges.push_back(e1);
-		halfEdges.push_back(e2);
-	}
-
-	std::cout << "Edges!" << std::endl;
-	for (size_t i = 0; i < halfEdges.size(); i++) {
-		cout << halfEdges[i] << endl;
-	}
-	std::cout << "Vertex!" << std::endl;
-
-	for (size_t i = 0; i < vertexList.size(); i++) {
-		cout << vertexList[i].edge << endl;
-	}
-
-	std::cout << "End!" << std::endl;
-
-
-
-
-
-
-
-
-
-
-
-	//std::vector<DCEL_Vertex> vertexList;
-	//for (const auto& point : pointList) {
-	//	vertexList.push_back({ point, nullptr });
-	//	std::cout << vertexList.back() << endl;
-	//}
-
-	//std::vector<DCEL_HalfEdge> halfEdges;
-	//for (size_t i = 0; i < vertexList.size(); i++) {
-	//	size_t nextIdx = (i + 1) % vertexList.size(); // Wrap around
-	//	//createEdge(&vertexList[i], &vertexList[nextIdx], halfEdges);
-
-	//	halfEdges.emplace_back(); // e1: v1 -> v2
-	//	halfEdges.emplace_back(); // e2: v2 -> v1 (twin)
-
-	//	DCEL_HalfEdge* e1 = &halfEdges[halfEdges.size() - 2];
-	//	DCEL_HalfEdge* e2 = &halfEdges[halfEdges.size() - 1];
-
-	//	// Set up e1 and e2 as twins and assign origin vertices
-	//	e1->origin = &vertexList[i];
-	//	e2->origin = &vertexList[nextIdx];
-
-	//	e1->twin = e2;  // e1's twin is e2
-	//	e2->twin = e1;  // e2's twin is e1
-
-	//	// Update the vertex pointers to point to these half-edges
-	//	if (!vertexList[i].edge) vertexList[i].edge = e1;
-	//	if (!vertexList[nextIdx].edge) vertexList[nextIdx].edge = e2;
-	//	/*cout << *e1 << endl;
-	//	cout << *e2 << endl;*/
-	//}
-	//for (size_t i = 0; i < halfEdges.size(); i++) {
-	//	cout << halfEdges[i] << endl;
-	//}
-
-
-	//DCEL_Face polygonFace;
-	//for (size_t i = 0; i < halfEdges.size(); i += 2) {
-	//	size_t nextIdx = (i + 2) % halfEdges.size();  // Wrap around
-
-	//	halfEdges[i].next = &halfEdges[nextIdx];      // Link to next in the loop
-	//	halfEdges[nextIdx].prev = &halfEdges[i];      // Link to prev
-
-	//	// Assign face to half-edges
-	//	halfEdges[i].incidentFace = &polygonFace;
-	//	halfEdges[nextIdx].incidentFace = &polygonFace;
-	//}
-	//polygonFace.edge = &halfEdges[0];  // Set face edge
-	std::cout << "DCEL created!" << std::endl;
-#pragma endregion
-
+	DCEL_Polygon dcelPolygon{ pointList };
 	//auto triangles = myPolygon.PolygonTriangulization();
 
 	vector<sf::Color> allColor{ sf::Color::Black,sf::Color::Blue ,sf::Color::Red ,sf::Color::Green ,sf::Color::Magenta ,sf::Color::Cyan,sf::Color::Yellow };

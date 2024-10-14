@@ -44,29 +44,100 @@ namespace Tensor {
 			this->outer = outer;
 			this->inner = inner;
 		}
+		DCEL_Face() {}
 	};
 
-	void createEdge(DCEL_Vertex* v1, DCEL_Vertex* v2, std::vector<DCEL_HalfEdge>& halfEdges) {
-		//// Add two half-edges to the vector and get references to them
-		//halfEdges.emplace_back(); // e1: v1 -> v2
-		//halfEdges.emplace_back(); // e2: v2 -> v1 (twin)
+	class DCEL_Polygon {
+	private:
+		vector<DCEL_Vertex> VertexList;
+		vector<DCEL_HalfEdge*> HalfEdges;
+		vector<DCEL_Face*> Faces;
+	public:
+		DCEL_Polygon(vector<Point> pointList) {
 
-		//DCEL_HalfEdge* e1 = &halfEdges[halfEdges.size() - 2];
-		//DCEL_HalfEdge* e2 = &halfEdges[halfEdges.size() - 1];
+			for (size_t i = 0; i < pointList.size(); i++) {
+				DCEL_Vertex tempVertex{ pointList[i],nullptr };
+				VertexList.push_back(tempVertex);
+			}
 
-		//// Set up e1 and e2 as twins and assign origin vertices
-		//e1->origin = v1;
-		//e2->origin = v2;
+			for (size_t i = 0; i < VertexList.size(); i++) {
 
-		//e1->twin = e2;  // e1's twin is e2
-		//e2->twin = e1;  // e2's twin is e1
+				int nextInd = (i + 1) % VertexList.size();
+				auto v1 = &VertexList[i];
+				auto v2 = &VertexList[nextInd];
 
-		//// Update the vertex pointers to point to these half-edges
-		//if (!v1->edge) v1->edge = e1;
-		//if (!v2->edge) v2->edge = e2;
-		///*cout << *e1 << endl;
-		//cout << *e2 << endl;*/
-	}
+				DCEL_HalfEdge* e1 = new DCEL_HalfEdge(v1);
+				DCEL_HalfEdge* e2 = new DCEL_HalfEdge(v2);
+
+				e1->twin = e2;
+				e2->twin = e1;
+
+				if (v1->edge == nullptr) v1->edge = e1;
+				//if (v2->edge == nullptr) v2->edge = e2;
+
+				HalfEdges.push_back(e1);
+				HalfEdges.push_back(e2);
+			}
+
+			std::cout << "Vertex!" << std::endl;
+
+			for (size_t i = 0; i < VertexList.size(); i++) {
+				cout << VertexList[i] << endl;
+			}
+			std::cout << "End!" << std::endl;
+
+			for (size_t i = 0; i < HalfEdges.size(); i += 2) {
+				int nextIndx = (i + 2) % HalfEdges.size();
+				int prevIndx = (i - 2) % HalfEdges.size();
+
+				HalfEdges[i]->next = HalfEdges[nextIndx];
+				HalfEdges[i]->prev = HalfEdges[prevIndx];
+
+				HalfEdges[i + 1]->next = HalfEdges[prevIndx + 1];
+				HalfEdges[i + 1]->prev = HalfEdges[nextIndx + 1];
+			}
+
+			DCEL_Face* f1 = new DCEL_Face();
+			DCEL_Face* f2 = new DCEL_Face();
+			Faces.push_back(f1);
+			Faces.push_back(f2);
+
+			f1->outer = HalfEdges[0];
+			f2->inner.push_back(HalfEdges[1]);
+
+			f1->outer->incidentFace = f1;
+			auto initEdge = f1->outer->next;
+			while (initEdge != f1->outer)
+			{
+				initEdge->incidentFace = f1;
+				initEdge = initEdge->next;
+			}
+			f2->inner[0]->incidentFace = f2;
+			auto innerInit = f2->inner[0]->next;
+			while (innerInit != f2->inner[0])
+			{
+				innerInit->incidentFace = f2;
+				innerInit = innerInit->next;
+			}
+			std::cout << "Edges!" << std::endl;
+			for (size_t i = 0; i < HalfEdges.size(); i++) {
+				cout << *HalfEdges[i] << endl;
+			}
+			std::cout << "End!" << std::endl;
+
+		}
+
+		vector<DCEL_Vertex> GetVertexList() {
+			return VertexList;
+		}
+		vector<DCEL_HalfEdge*> GetEdgeList() {
+			return HalfEdges;
+		}
+		vector<DCEL_Face*> GetFaceList() {
+			return Faces;
+		}
+
+	};
 
 	// Overloaded stream insertion operator for DCEL_HalfEdge
 	std::ostream& operator<<(std::ostream& os, const DCEL_HalfEdge& edge) {
