@@ -127,12 +127,61 @@ namespace Tensor {
 		}
 
 		bool SplitPolygon(DCEL_Vertex* v1, DCEL_Vertex* v2) {
-			DCEL_HalfEdge* edge1;
-			DCEL_HalfEdge* edge2;
-			FindTheEdgeFromOrigin(v1, v2, edge1, edge2);
+			DCEL_HalfEdge* origin1Edge= new DCEL_HalfEdge();
+			DCEL_HalfEdge* origin2Edge = new DCEL_HalfEdge();
+			FindTheEdgeFromOrigin(v1, v2, &origin1Edge, &origin2Edge);
 
+			DCEL_HalfEdge* newHalfEdge1 = new DCEL_HalfEdge(v1);
+			DCEL_HalfEdge* newHalfEdge2 = new DCEL_HalfEdge(v2);
+
+			HalfEdges.push_back(newHalfEdge1);
+			HalfEdges.push_back(newHalfEdge2);
+
+			auto prevFace = origin1Edge->incidentFace;
+
+			newHalfEdge1->twin = newHalfEdge2;
+			newHalfEdge2->twin = newHalfEdge1;
+
+			newHalfEdge1->next = origin2Edge;
+			newHalfEdge2->next = origin1Edge;
+			newHalfEdge1->prev = origin1Edge->prev;
+			newHalfEdge2->prev = origin2Edge->prev;
+
+			newHalfEdge1->next->prev = newHalfEdge1;
+			newHalfEdge2->next->prev = newHalfEdge2;
+			newHalfEdge1->prev->next = newHalfEdge1;
+			newHalfEdge2->prev->next = newHalfEdge2;
+
+			DCEL_Face* f1 = new DCEL_Face();
+			f1->outer = newHalfEdge1;
+			newHalfEdge1->incidentFace = f1;
+			auto tempEdge = newHalfEdge1->next;
+			while (tempEdge != newHalfEdge1) {
+				tempEdge->incidentFace = f1;
+				tempEdge = tempEdge->next;
+			}
+
+			DCEL_Face* f2 = new DCEL_Face();
+			f2->outer = newHalfEdge2;
+			newHalfEdge2->incidentFace = f2;
+			tempEdge = newHalfEdge2->next;
+			while (tempEdge != newHalfEdge2) {
+				tempEdge->incidentFace = f2;
+				tempEdge = tempEdge->next;
+			}
+
+			Faces.push_back(f1);
+			Faces.push_back(f2);
+
+			auto it = find(Faces.begin(), Faces.end(), prevFace);
+
+			if (it != Faces.end()) {
+				Faces.erase(it);
+				delete prevFace;
+			}
+			return true;
 		}
-		void FindTheEdgeFromOrigin(DCEL_Vertex* v1, DCEL_Vertex* v2, DCEL_HalfEdge* edge1, DCEL_HalfEdge* edge2) {
+		void FindTheEdgeFromOrigin(DCEL_Vertex* v1, DCEL_Vertex* v2, DCEL_HalfEdge** edge1, DCEL_HalfEdge** edge2) {
 			vector<DCEL_HalfEdge*> v1OriginatedEdges, v2OriginatedEdges;
 
 			auto v1InitialEdge = v1->edge;
@@ -157,18 +206,13 @@ namespace Tensor {
 				for (auto ev2 : v2OriginatedEdges) {
 					if (ev1->incidentFace->outer != nullptr) {
 						if (ev1->incidentFace == ev2->incidentFace) {
-							edge1 = ev1;
-							edge2 = ev2;
+							*edge1 = ev1;
+							*edge2 = ev2;
 							return;
 						}
 					}
 				}
 			}
-
-
-
-
-
 		}
 
 		vector<DCEL_Vertex*> GetVertexList() {

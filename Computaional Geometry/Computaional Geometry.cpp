@@ -1,5 +1,4 @@
 // Computaional Geometry.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
 
 #include <string>
 #include <iostream>
@@ -45,74 +44,96 @@ int main() {
 	Point M(-10, -6);
 	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };*/
 	Point A(5, 6);
-	Point B(11, 7);
-	Point C(12, 13);
-	Point D(4, 9);
-	std::vector<Point> pointList{ A,B,C,D };
+	Point B(10, 6);
+	Point C(15, 9);
+	Point D(10, 12);
+	Point E(5, 12);
+	Point F(0, 9);
+	std::vector<Point> pointList{ A,B,C,D,E,F };
 	Polygon myPolygon{ pointList };
 
 	DCEL_Polygon dcelPolygon{ pointList };
+	auto vertexList = dcelPolygon.GetVertexList();
+	dcelPolygon.SplitPolygon(vertexList[1],vertexList[3]);
 	//auto triangles = myPolygon.PolygonTriangulization();
 
 	vector<sf::Color> allColor{ sf::Color::Black,sf::Color::Blue ,sf::Color::Red ,sf::Color::Green ,sf::Color::Magenta ,sf::Color::Cyan,sf::Color::Yellow };
 	int colorIndex = 0;
 
-	vector<sf::Vector2f> polygonPoint;
-	auto edgeList = dcelPolygon.GetEdgeList();
-
-	for (size_t i = 0; i < edgeList.size(); i++) {
-		if (edgeList[i]->incidentFace->outer != nullptr) {
-			polygonPoint.push_back(Transform(edgeList[i]->origin->point));
-		}
-	}
-
-	sf::ConvexShape masterPolygon;
-	masterPolygon.setPointCount(polygonPoint.size());
-
-	// Set the points of the polygon
-	for (size_t i = 0; i < polygonPoint.size(); ++i) {
-		masterPolygon.setPoint(i, polygonPoint[i]);
-	}
-
-	// Set the color and outline
-	masterPolygon.setFillColor(sf::Color::Green);
-	masterPolygon.setOutlineThickness(0.5);
-	masterPolygon.setOutlineColor(sf::Color::Blue);
-
-#pragma region MasterPolygon
-
+	vector<vector<sf::Vector2f>> polygonPoints;
+	std::vector<sf::Text> labels;
+	vector<sf::ConvexShape> polygons;
 	//// Load a font for the text
 	sf::Font font;
 	if (!font.loadFromFile("arial.ttf")) {
 		return -1; // Handle error if the font file is not found
 	}
-	// Create a vector to store text objects for each point
-	std::vector<sf::Text> labels;
 
-	int ptCount = 0;
-	// Create text labels for each point
-	for (const auto& point : polygonPoint) {
-		auto pt = pointList[ptCount];
-		sf::Text label;
+	auto edgeList = dcelPolygon.GetEdgeList();
+	auto faceList = dcelPolygon.GetFaceList();
 
-		std::stringstream ss;
-		ss << std::fixed << std::setprecision(1) << "(" << pt.getX() << "," << pt.getY() << ")";
+	for (size_t i = 0; i < faceList.size(); i++) {
+		if (faceList[i]->outer != nullptr) {
 
-		sf::String sfStringAlt = ss.str();
-		label.setString(sfStringAlt);
+			vector<DCEL_HalfEdge*> tempHalfEdges{ faceList[i]->outer };
+			auto tempEdge = faceList[i]->outer->next;
+			while (tempEdge != tempHalfEdges.front()) {
+				tempHalfEdges.push_back(tempEdge);
+				tempEdge = tempEdge->next;
+			}
 
-		// Set the font, size, and color of the text
-		label.setFont(font);
-		label.setCharacterSize(15);
-		label.setFillColor(sf::Color::Red);
+			vector<sf::Vector2f> tempList;
+			for (const auto item : tempHalfEdges) {
+				tempList.push_back(Transform(item->origin->point));
+			}
 
-		// Position the text at the point with a slight offset
-		label.setPosition(point.x + 5, point.y - 20);
+			sf::ConvexShape tempPolygon;
+			tempPolygon.setPointCount(tempList.size());
 
-		// Add the text object to the labels vector
-		labels.push_back(label);
-		ptCount++;
+			// Set the points of the polygon
+			for (size_t j = 0; j < tempList.size(); j++) {
+				tempPolygon.setPoint(j, tempList[j]);
+			}
+
+			int colorIndex = i % allColor.size();
+			// Set the color and outline
+			auto tempColor = allColor[colorIndex];
+			tempPolygon.setFillColor(tempColor);
+			tempPolygon.setOutlineThickness(0.5);
+			tempPolygon.setOutlineColor(sf::Color::Blue);
+			polygons.push_back(tempPolygon);
+
+			// Create a vector to store text objects for each point
+			int ptCount = 0;
+			// Create text labels for each point
+			for (const auto& point : tempList) {
+				auto pt = pointList[ptCount];
+				sf::Text label;
+
+				std::stringstream ss;
+				ss << std::fixed << std::setprecision(1) << "(" << pt.getX() << "," << pt.getY() << ")";
+
+				sf::String sfStringAlt = ss.str();
+				label.setString(sfStringAlt);
+
+				// Set the font, size, and color of the text
+				label.setFont(font);
+				label.setCharacterSize(15);
+				label.setFillColor(sf::Color::Red);
+
+				// Position the text at the point with a slight offset
+				label.setPosition(point.x + 5, point.y - 20);
+
+				// Add the text object to the labels vector
+				labels.push_back(label);
+				ptCount++;
+			}
+		}
 	}
+
+#pragma region MasterPolygon
+
+
 #pragma endregion
 
 #pragma region SMFL window
@@ -149,7 +170,9 @@ int main() {
 		}
 		else {
 			// Draw the polygon
-			window.draw(masterPolygon);
+			for (auto polygon : polygons) {
+				window.draw(polygon);
+			}
 		}
 
 		// Draw the text labels
