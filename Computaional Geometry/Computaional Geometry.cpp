@@ -29,7 +29,7 @@ int main() {
 
 	// Create a window
 	sf::RenderWindow window(sf::VideoMode(WindowWidth, WindowHeight), "SFML Line Plot with Center Origin");
-	/*Point A(-10, -4);
+	Point A(-10, -4);
 	Point B(-6, 4);
 	Point C(-10, 8);
 	Point D(-2, 4);
@@ -42,14 +42,14 @@ int main() {
 	Point K(-4, -4);
 	Point L(-8, -6);
 	Point M(-10, -6);
-	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };*/
-	Point A(5, 6);
+	std::vector<Point> pointList{ A,B,C,D,E,F,G,H,I,J,K,L,M };
+	/*Point A(5, 6);
 	Point B(10, 6);
 	Point C(15, 9);
 	Point D(10, 12);
 	Point E(5, 12);
 	Point F(0, 9);
-	std::vector<Point> pointList{ A,B,C,D,E,F };
+	std::vector<Point> pointList{ A,B,C,D,E,F };*/
 	Polygon myPolygon{ pointList };
 
 	DCEL_Polygon dcelPolygon{ pointList };

@@ -1,73 +1,91 @@
 #pragma once
+#include <cmath>
 #include "Point.h"
 #include "Line.h"
 #include "Linesegment.h"
 #include "Plane.h"
 #include "Parallal.h"
+#include "Conversion.h"
 
+// Intersection.h
+// --------------
+// Intersections between geometric objects in 3D.
+//
+// FIX (compared to the first version of this file):
+//   The old code returned "*nullPoint" / "*nullLine" when there was no intersection.
+//   Dereferencing a null pointer is undefined behaviour (it crashes). 
+//
+// Usage example:
+//     Plane p1(...), p2(...);
+//     Line result(Point(0, 0, 0), Vector(1, 0, 0));   // Line has no default constructor, so give it any dummy value
+//                                                     // (careful: `Line result(Point(), Vector());` would be parsed as a
+//                                                     //  function declaration, not a variable!)
+//     if (Intersection::PlaneToPlane(p1, p2, result)) {
+//         result.print();                      // only valid when the function returned true
+//     }
 namespace Tensor {
 	class Intersection
 	{
 	public:
-		Point static LineToPlane(Line line, Plane plane) {
-			if (Parallal::LineToPlane(line, plane)) 
+		// Intersection of a line with a plane.
+		//
+		// Math: a point on the line is  X = L0 + t*d   (L0 = line point, d = line direction)
+		//       a point on the plane is any X with  n . X = n . P0   (n = normal, P0 = plane point)
+		// Substituting the line into the plane equation:  n.L0 + t*(n.d) = n.P0
+		//       =>  t = (n.P0 - n.L0) / (n.d)
+		// If n.d == 0 the line runs parallel to the plane, so there is no (single) intersection.
+		//
+		// Returns true and fills `result` when the line crosses the plane, false when parallel.
+		bool static LineToPlane(const Line& line, const Plane& plane, Point& result) {
+			if (Parallal::LineToPlane(line, plane))
 			{
-				Point* nullPoint = nullptr;
-				return *nullPoint;  
+				return false;
 			}
 
-			double v1 = plane.getPlaneNormal().dotProduct(Vector(plane.getPlanePoint()));
-			double v2 = plane.getPlaneNormal().dotProduct(Vector(line.GetPoint()));
-			double v3 = plane.getPlaneNormal().dotProduct(line.GetDirection());
+			Vector n = plane.getPlaneNormal();
+			double v1 = n.dotProduct(Vector(plane.getPlanePoint()));   // n . P0
+			double v2 = n.dotProduct(Vector(line.GetPoint()));         // n . L0
+			double v3 = n.dotProduct(line.GetDirection());             // n . d  (never ~0 here)
 
-
-			double mover = (v1 - v2) / v3;
-			return Point(line.GetPoint() + (line.GetDirection()*mover));
+			double t = (v1 - v2) / v3;
+			result = Point(line.GetPoint() + (line.GetDirection() * t));
+			return true;
 		}
 
-		Line static PlaneToPlane(Plane plane1, Plane plane2) {
-			if (Parallal::PlaneToPlane(plane1, plane2)) {
-				Line* nullLine = nullptr;
-				return *nullLine;
+		// Intersection of two planes (a line), or nothing when the planes are parallel.
+		//
+		// Math:
+		//   * The line's direction is perpendicular to both normals:  d = n1 x n2
+		//   * We still need ONE point on the line. Any point that satisfies both plane equations
+		//         n1 . X = c1     and     n2 . X = c2
+		//     works. A closed formula that always works (for every orientation of the planes) is
+		//         X = ( c1 * (n2 x d)  +  c2 * (d x n1) ) / |d|^2
+		//     You can verify it: n1 . X = c1 and n2 . X = c2 (the cross products cancel the other terms).
+		//
+		// FIX: the old version solved a 2x2 system for (x, y) and fell back to (y, z), but forgot the
+		//      case where both fail (for example the planes x = 1 and z = 2, whose line runs along Y).
+		//      It also divided by the determinant BEFORE checking whether it was zero.
+		bool static PlaneToPlane(const Plane& plane1, const Plane& plane2, Line& result) {
+			Vector n1 = plane1.getPlaneNormal();
+			Vector n2 = plane2.getPlaneNormal();
+
+			Vector d = n1.crossProduct(n2);                 // direction of the intersection line
+			double dd = d.dotProduct(d);                    // |d|^2
+			if (dd < TOLERANCE * TOLERANCE) {               // n1 and n2 are parallel -> planes are parallel
+				return false;
 			}
 
-			Vector firstNorm = plane1.getPlaneNormal();
-			Vector secondNorm = plane2.getPlaneNormal();
+			double c1 = plane1.getPlaneConst();
+			double c2 = plane2.getPlaneConst();
 
-			Vector lineDirection = firstNorm.crossProduct(secondNorm);
+			Vector a = n2.crossProduct(d) * c1;             // c1 * (n2 x d)
+			Vector b = d.crossProduct(n1) * c2;             // c2 * (d x n1)
+			Point pointOnLine((a.getX() + b.getX()) / dd,
+				(a.getY() + b.getY()) / dd,
+				(a.getZ() + b.getZ()) / dd);
 
-			double firstConst = plane1.getPlaneConst();
-			double secondConst = plane2.getPlaneConst();
-
-			double A[2][3] = { { firstNorm.getX(), firstNorm.getY(), firstNorm.getZ()},
-					   { secondNorm.getX(), secondNorm.getY(), secondNorm.getZ()}};
-
-			double b[2] = { firstConst, secondConst };
-
-			double detA = A[0][0] * A[1][1] - A[0][1] * A[1][0];
-			double detX = b[0] * A[1][1] - b[1] * A[0][1];
-			double detY = A[0][0] * b[1] - A[1][0] * b[0];
-			double detZ = 0;
-			double x = detX / detA;
-			double y = detY / detA;                          
-			double z = 0;
-			
-			if (std::abs(detA) < 1e-6) {
-				detA = A[0][1] * A[1][2] - A[0][2] * A[1][1];
-				detY = b[0] * A[1][2] - b[1] * A[0][2];
-				detZ = A[0][1] * b[1] - A[1][1] * b[0];
-
-				if (std::abs(detA) < 1e-6) {
-					Line* nullLine = nullptr;
-					return *nullLine;
-				}
-
-				x = 0;
-				y = detY / detA;
-				z = detZ / detA;
-			}
-			return Line(Point(x, y, z), lineDirection);
+			result = Line(pointOnLine, d);
+			return true;
 		}
 	};
 }
-
