@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="core">
+      <UniqueIdentifier>{f8954df0-adac-5488-984d-4dca3669faaa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="operations">
+      <UniqueIdentifier>{a02b0e02-3c25-5299-8204-2ab2e95f2643}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="polygon">
+      <UniqueIdentifier>{e0f1cee7-1f2e-5ccb-8449-58ee5558b4a9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="core\Line.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="core\Line.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="core\LineSegment.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="core\LineSegment.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="core\Plane.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="core\Plane.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="core\Point.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="core\Point.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="core\Tolerance.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="core\Tolerance.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="core\Vector.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClInclude Include="core\Vector.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClCompile Include="operations\Distance.cpp">
+      <Filter>operations</Filter>
+    </ClCompile>
+    <ClInclude Include="operations\Distance.h">
+      <Filter>operations</Filter>
+    </ClInclude>
+    <ClCompile Include="operations\Intersection.cpp">
+      <Filter>operations</Filter>
+    </ClCompile>
+    <ClInclude Include="operations\Intersection.h">
+      <Filter>operations</Filter>
+    </ClInclude>
+    <ClCompile Include="operations\Orientation.cpp">
+      <Filter>operations</Filter>
+    </ClCompile>
+    <ClInclude Include="operations\Orientation.h">
+      <Filter>operations</Filter>
+    </ClInclude>
+    <ClCompile Include="operations\Parallel.cpp">
+      <Filter>operations</Filter>
+    </ClCompile>
+    <ClInclude Include="operations\Parallel.h">
+      <Filter>operations</Filter>
+    </ClInclude>
+    <ClCompile Include="operations\Projection.cpp">
+      <Filter>operations</Filter>
+    </ClCompile>
+    <ClInclude Include="operations\Projection.h">
+      <Filter>operations</Filter>
+    </ClInclude>
+    <ClCompile Include="polygon\DCEL.cpp">
+      <Filter>polygon</Filter>
+    </ClCompile>
+    <ClInclude Include="polygon\DCEL.h">
+      <Filter>polygon</Filter>
+    </ClInclude>
+    <ClCompile Include="polygon\Polygon.cpp">
+      <Filter>polygon</Filter>
+    </ClCompile>
+    <ClInclude Include="polygon\Polygon.h">
+      <Filter>polygon</Filter>
+    </ClInclude>
+    <ClCompile Include="polygon\Triangle.cpp">
+      <Filter>polygon</Filter>
+    </ClCompile>
+    <ClInclude Include="polygon\Triangle.h">
+      <Filter>polygon</Filter>
+    </ClInclude>
+    <ClCompile Include="polygon\Triangulation.cpp">
+      <Filter>polygon</Filter>
+    </ClCompile>
+    <ClInclude Include="polygon\Triangulation.h">
+      <Filter>polygon</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

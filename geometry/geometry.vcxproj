@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{34C4C2A0-E423-55E6-8F0E-D5684287C8E1}</ProjectGuid>
+    <RootNamespace>geometry</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="core\Line.cpp" />
+    <ClCompile Include="core\LineSegment.cpp" />
+    <ClCompile Include="core\Plane.cpp" />
+    <ClCompile Include="core\Point.cpp" />
+    <ClCompile Include="core\Tolerance.cpp" />
+    <ClCompile Include="core\Vector.cpp" />
+    <ClCompile Include="operations\Distance.cpp" />
+    <ClCompile Include="operations\Intersection.cpp" />
+    <ClCompile Include="operations\Orientation.cpp" />
+    <ClCompile Include="operations\Parallel.cpp" />
+    <ClCompile Include="operations\Projection.cpp" />
+    <ClCompile Include="polygon\DCEL.cpp" />
+    <ClCompile Include="polygon\Polygon.cpp" />
+    <ClCompile Include="polygon\Triangle.cpp" />
+    <ClCompile Include="polygon\Triangulation.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="core\Line.h" />
+    <ClInclude Include="core\LineSegment.h" />
+    <ClInclude Include="core\Plane.h" />
+    <ClInclude Include="core\Point.h" />
+    <ClInclude Include="core\Tolerance.h" />
+    <ClInclude Include="core\Vector.h" />
+    <ClInclude Include="operations\Distance.h" />
+    <ClInclude Include="operations\Intersection.h" />
+    <ClInclude Include="operations\Orientation.h" />
+    <ClInclude Include="operations\Parallel.h" />
+    <ClInclude Include="operations\Projection.h" />
+    <ClInclude Include="polygon\DCEL.h" />
+    <ClInclude Include="polygon\Polygon.h" />
+    <ClInclude Include="polygon\Triangle.h" />
+    <ClInclude Include="polygon\Triangulation.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
