@@ -10,7 +10,7 @@
 |---|---|---|
 | `geometry` | a static library | All the mathematics. It knows nothing about windows or drawing. |
 | `tests` | a console program | Checks the library. |
-| `viewer` | a window program | Draws a polygon with SFML 2.5.1. |
+| `viewer` | a window program | Shows the algorithms on eight pages, with SFML 2.5.1. |
 
 ![Layers of the project](images/01-project-structure.png)
 

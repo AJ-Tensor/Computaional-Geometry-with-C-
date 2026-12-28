@@ -21,7 +21,7 @@ This guide explains everything in this repository: the idea behind each piece, a
 | 9 | [Polygons](09-polygons.md) | A closed loop of points | `polygon/Polygon` |
 | 10 | [Triangulation](10-triangulation.md) | Cutting any simple polygon into triangles | `polygon/Triangle`, `Triangulation` |
 | 11 | [DCEL](11-dcel.md) | A structure that knows its neighbours | `polygon/DCEL` |
-| 12 | [The viewer](12-viewer.md) | Drawing it all with SFML | `viewer/` |
+| 12 | [The viewer](12-viewer.md) | Playing with the algorithms in a window | `viewer/` |
 | 13 | [The tests](13-tests.md) | Proving that it works | `tests/` |
 | 14 | [Segment intersection](14-segment-intersection.md) | The plane sweep, a pattern for many problems | `operations/SegmentIntersection` |
 | 15 | [Art gallery and monotone pieces](15-polygon-partition.md) | Guarding and partitioning polygons | `polygon/ArtGallery`, `MonotonePartition` |
