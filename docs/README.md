@@ -23,6 +23,32 @@ This guide explains everything in this repository: the idea behind each piece, a
 | 11 | [DCEL](11-dcel.md) | A structure that knows its neighbours | `polygon/DCEL` |
 | 12 | [The viewer](12-viewer.md) | Drawing it all with SFML | `viewer/` |
 | 13 | [The tests](13-tests.md) | Proving that it works | `tests/` |
+| 14 | [Segment intersection](14-segment-intersection.md) | The plane sweep, a pattern for many problems | `operations/SegmentIntersection` |
+| 15 | [Art gallery and monotone pieces](15-polygon-partition.md) | Guarding and partitioning polygons | `polygon/ArtGallery`, `MonotonePartition` |
+| 16 | [Convex hulls](16-convex-hulls.md) | The rubber band, in 2D and 3D | `hull/` |
+| 17 | [Binary search trees](17-binary-search-tree.md) | Finding a value in a few steps | `spatial/BinarySearchTree` |
+| 18 | [Range queries](18-range-queries.md) | KD-trees and range trees for points | `spatial/KdTree`, `RangeTree` |
+| 19 | [Quad trees](19-quad-trees.md) | Cutting space into squares | `spatial/QuadTree` |
+| 20 | [Graphs](20-graphs.md) | Traversal, shortest paths, spanning trees, flow | `graph/` |
+
+## Following the Udemy course
+
+This project covers the topics of *Mastering Computational Geometry Algorithms with C++* by Kasun Liyanage. The code and texts here were written independently, so names and details differ from the lectures.
+
+| Course section | Chapters here |
+|---|---|
+| 1. Introduction and vector algebra | [2](02-points-and-vectors.md) to [8](08-intersection.md) |
+| 2. Polygon partitioning | [9](09-polygons.md), [10](10-triangulation.md), [11](11-dcel.md), [15](15-polygon-partition.md) |
+| 3. Line segment intersection | [14](14-segment-intersection.md) |
+| 4. Convex hulls | [16](16-convex-hulls.md) |
+| 5. Trees | [17](17-binary-search-tree.md) |
+| 6. Range queries | [17](17-binary-search-tree.md) for one dimension, [18](18-range-queries.md) for two |
+| 7. Quad trees | [19](19-quad-trees.md) |
+| 8. Graph theory | [20](20-graphs.md) |
+
+Not included: matrices, red-black trees (use `std::set`), and the KD-tree lecture's search for overlapping segments.
+
+A good way to use both: watch a lecture, read the chapter here, then close it and write the function yourself. The tests tell you whether it works.
 
 ## Which chapter answers my question?
 
@@ -36,6 +62,10 @@ This guide explains everything in this repository: the idea behind each piece, a
 | What is the area of a polygon? | `Polygon::Area` | [9](09-polygons.md) |
 | How do I fill a concave polygon? | `Triangulate` | [10](10-triangulation.md) |
 | How do I cut a polygon in two? | `DCEL_Polygon::SplitPolygon` | [11](11-dcel.md) |
+| Where do these segments cross? | `FindCrossings` | [14](14-segment-intersection.md) |
+| What is the outline of these points? | `ConvexHull::GrahamScan` | [16](16-convex-hulls.md) |
+| Which point is closest to me? | `KdTree::FindNearest` | [18](18-range-queries.md) |
+| What is the shortest way? | `Dijkstra` | [20](20-graphs.md) |
 
 ## How to use each chapter
 

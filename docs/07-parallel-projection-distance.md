@@ -90,7 +90,7 @@ Distances are never negative. To find out on which *side* of a plane a point lie
 ## Traps
 
 - **A line is infinite.** `Distance::PointToLine` can return the distance to a point far beyond the piece you had in mind. There is no point-to-segment distance yet; exercise 3 shows how to write one.
-- **Three functions are called `LineToPlane`.** The namespace tells them apart: `Parallel::` answers yes or no, `Projection::` gives the shadow, `Intersection::` gives the hit point.
+- **Several functions are called `LineToPlane`.** The namespace tells them apart: `Parallel::` answers yes or no, `Projection::` gives the shadow, `Intersection::` gives the hit point, `Angle::` gives the angle.
 
 ## Exercises
 

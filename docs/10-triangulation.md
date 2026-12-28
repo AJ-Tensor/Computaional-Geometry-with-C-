@@ -99,7 +99,7 @@ The areas add up to 178, the area of the polygon. That is a quick and strong che
 
 ## How fast is it?
 
-There are n − 2 ears to cut. For each one, up to n corners are tried, and each try looks at up to n other corners. The worst case is therefore O(n³), though usually an ear is found early. That is fine for hundreds of corners. For very large polygons there are faster methods, such as splitting into monotone pieces in O(n log n).
+There are n − 2 ears to cut. For each one, up to n corners are tried, and each try looks at up to n other corners. The worst case is therefore O(n³), though usually an ear is found early. That is fine for hundreds of corners. For very large polygons there are faster methods, such as splitting into [monotone pieces](15-polygon-partition.md) first.
 
 ## Traps
 

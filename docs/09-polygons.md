@@ -29,7 +29,7 @@ Some words you will meet:
 - there are fewer than 3 points, or
 - the points do not all have the same Z.
 
-It does **not** check that the polygon is simple. That is up to you.
+It does **not** check that the polygon is simple. That is up to you; [chapter 14](14-segment-intersection.md) shows a way.
 
 ## Walking around the loop
 

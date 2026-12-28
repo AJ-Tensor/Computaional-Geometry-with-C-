@@ -2,7 +2,7 @@
 
 [Contents](README.md) · Previous: [Parallel, projection, distance](07-parallel-projection-distance.md) · Next: [Polygons](09-polygons.md)
 
-**Source:** `geometry/operations/Intersection.h`, `Intersection.cpp`
+**Source:** `geometry/operations/Intersection`, `Angle` (`.h` and `.cpp`)
 
 ![Intersections](images/08-intersections.png)
 
@@ -69,6 +69,29 @@ const Point onBoth = base + d.crossProduct(n1) * (c2 / d.dotProduct(d));
 Why divide by `d · d`? A step of `d × n1` brings you closer to the second plane by `n2 · (d × n1)`, and that equals `d · d`. So `c2 / (d · d)` is the number of steps needed.
 
 **Example from the picture:** the planes x = 1 and z = 2, given with the points (1, 7, 7) and (9, 9, 2). The library returns the line through (1, 7, 2) with direction (0, −1, 0). Every point on it has x = 1 and z = 2.
+
+## Line and line
+
+`LineToLine` finds the point where two lines cross. In 3D there is a surprise: two lines can miss each other without being parallel, like a road and the bridge above it. They are called **skew** lines.
+
+So the function calculates the two points where the lines come closest to each other. If they are the same point, the lines cross there. If not, the result is empty.
+
+```cpp
+Intersection::LineToLine(Line(Point(0, 0), Vector(1, 1)),
+                         Line(Point(4, 0), Vector(-1, 1)));     // (2, 2)
+```
+
+## Angles
+
+`operations/Angle.h` gives the angle between lines and planes, in radians:
+
+| Function | Idea |
+|---|---|
+| `Angle::LineToLine` | the angle between the directions |
+| `Angle::PlaneToPlane` | the angle between the normals |
+| `Angle::LineToPlane` | 90° minus the angle to the normal |
+
+Lines and planes have no front or back, so the result is always the smaller angle, from 0 to π/2.
 
 ## Traps
 

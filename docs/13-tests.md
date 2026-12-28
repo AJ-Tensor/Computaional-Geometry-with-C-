@@ -1,8 +1,8 @@
 # 13. The tests
 
-[Contents](README.md) · Previous: [The viewer](12-viewer.md)
+[Contents](README.md) · Previous: [The viewer](12-viewer.md) · Next: [Segment intersection](14-segment-intersection.md)
 
-**Source:** `tests/TestFramework.h`, `main.cpp`, `CoreTests.cpp`, `OperationsTests.cpp`, `PolygonTests.cpp`
+**Source:** `tests/TestFramework.h`, `main.cpp`, `CoreTests.cpp`, and one file per topic
 
 ## Why test geometry?
 
@@ -36,6 +36,11 @@ A failed `CHECK` prints the expression, the file and the line, and the test goes
 | `CoreTests.cpp` | 9 | [chapters 2 to 5](02-points-and-vectors.md) |
 | `OperationsTests.cpp` | 10 | [chapters 6 to 8](06-orientation.md) |
 | `PolygonTests.cpp` | 12 | [chapters 9 to 11](09-polygons.md) |
+| `SegmentTests.cpp` | 7 | [chapters 8](08-intersection.md) and [14](14-segment-intersection.md) |
+| `PartitionTests.cpp` | 5 | [chapter 15](15-polygon-partition.md) |
+| `HullTests.cpp` | 5 | [chapter 16](16-convex-hulls.md) |
+| `SpatialTests.cpp` | 8 | [chapters 17 to 19](17-binary-search-tree.md) |
+| `GraphTests.cpp` | 9 | [chapter 20](20-graphs.md) |
 
 ## Ideas worth copying
 
@@ -52,11 +57,13 @@ For a DCEL, the same role is played by the pointer rules and Euler's formula ([c
 
 **Use random input with a fixed seed.** `TriangulateRandomPolygons` tries 2400 polygons. `std::mt19937 random(12345)` gives the same ones on every run, so a failure can be repeated.
 
+**Compare with a slow, simple version.** The plane sweep must find the same crossings as testing every pair, and the trees must find the same points as looking at all of them. The slow version is so short that it is easy to trust.
+
 **Test the refusals.** `DcelRejectsBadSplits` checks that wrong input is turned down *and* that the DCEL is still intact afterwards.
 
 ## Adding a test
 
-Write it in one of the three files. Nothing else needs to change:
+Write it in one of the test files. Nothing else needs to change:
 
 ```cpp
 TEST(MidpointIsHalfwayBetween) {
@@ -67,16 +74,15 @@ TEST(MidpointIsHalfwayBetween) {
 
 ## Where to go next
 
-These are good next steps, roughly from easy to hard. The tools they need are already in the library.
+The next chapters cover the larger algorithms. These topics are *not* in the library yet and make good projects of your own, roughly from easy to hard:
 
 | Topic | Builds on |
 |---|---|
 | Distance from a point to a segment | projection (chapter 7) |
 | Point in polygon as a public function | the even-odd rule (chapter 11) |
-| Intersection of two segments | `GetTurn` (chapter 6) |
-| Convex hull | `GetTurn` and sorting |
-| Checking that a polygon is simple | segment intersection |
-| Monotone triangulation, O(n log n) | DCEL and splitting (chapter 11) |
+| Checking that a polygon is simple | `FindCrossings` (chapter 14) |
+| Triangulating a monotone piece in O(n) | monotone partition (chapter 15) |
+| A balanced (red-black) search tree | chapter 17 |
 | Delaunay triangulation and Voronoi diagrams | triangulation and the DCEL |
 
-[Contents](README.md) · Previous: [The viewer](12-viewer.md)
+[Contents](README.md) · Previous: [The viewer](12-viewer.md) · Next: [Segment intersection](14-segment-intersection.md)

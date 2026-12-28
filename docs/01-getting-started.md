@@ -14,11 +14,14 @@
 
 ![Layers of the project](images/01-project-structure.png)
 
-The library itself has three layers. Read them from the bottom up:
+The library itself is built in layers. Read them from the bottom up:
 
 - **core**: the basic objects, such as a point or a plane.
 - **operations**: questions about those objects, such as "are they parallel?"
 - **polygon**: shapes made of many points, and algorithms on them.
+- **hull**: convex hulls in 2D and 3D.
+- **spatial**: trees that find points quickly.
+- **graph**: vertices and edges. It does not use the other folders at all.
 
 There is one exception to the tidy picture: `core/Plane.cpp` uses `Collinear` from `operations/Orientation.h`, because three points on one line cannot define a plane.
 
@@ -36,7 +39,7 @@ You need Visual Studio 2022 with the "Desktop development with C++" workload. Th
 Start with `tests`. The last line should be:
 
 ```text
-31 of 31 tests passed
+65 of 65 tests passed
 ```
 
 Then start `viewer`. SFML is already in the repository. A build step copies its DLLs and the font next to the program.
